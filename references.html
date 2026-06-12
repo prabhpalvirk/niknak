@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Collection Index | NIK NAK Chocolate</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="database-page">
+    <nav>
+        <div class="brand-lockup">
+            <span class="brand-mark">NIK NAK</span>
+            <span class="brand-submark">Chocolate</span>
+        </div>
+        <div class="nav-links">
+            <a href="index.html">[ Home ]</a>
+            <a href="references.html" class="active">[ Collection Index ]</a>
+        </div>
+        <div class="status-bar">Connection: <span class="status-text">Stable</span></div>
+    </nav>
+
+    <main class="database-container">
+        <header class="db-hero">
+            <p class="hero-kicker">Reference archive</p>
+            <h1 class="db-title">Collection Index</h1>
+            <p class="db-intro">
+                Keep track of the original Terrace references, now presented as the working catalogue for NIK NAK Chocolate.
+            </p>
+        </header>
+
+        <div class="controls">
+            <input type="text" id="search-bar" placeholder="Search by name, code, or note..." onkeyup="filterReferences()">
+            <select id="category-filter" onchange="filterReferences()">
+                <option value="All">All Collections</option>
+            </select>
+        </div>
+
+        <div class="action-buttons">
+            <button class="btn" onclick="randomReference()">Open Random Entry</button>
+            <button class="btn btn-soft" onclick="flavorPairing()">Suggest a Pairing</button>
+        </div>
+
+        <div id="match-result" class="match-box hidden"></div>
+
+        <div class="reference-grid" id="reference-grid"></div>
+
+        <section id="relationship-map-section">
+            <h2 class="map-title">Production Map</h2>
+            <div id="relationship-map" aria-hidden="false"></div>
+        </section>
+    </main>
+
+    <footer>
+        <p>NIK NAK Chocolate collection index - focused on craft, clarity, and a welcoming tasting room experience.</p>
+    </footer>
+
+    <div id="lore-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <div class="modal-header">
+                <h2 id="modal-title">TITLE</h2>
+                <span id="modal-code" class="code-badge">CODE</span>
+            </div>
+            <div class="modal-body">
+                <p><strong>Collection:</strong> <span id="modal-cat"></span></p>
+                <p><strong>House note:</strong> <span id="modal-threat" class="threat-level"></span></p>
+                <div class="modal-desc" id="modal-desc"></div>
+                <div class="modal-related" id="modal-related">
+                    <h3>Related references</h3>
+                    <div id="modal-related-list"></div>
+                </div>
+            </div>
+            <div class="stamp">HAND-FINISHED</div>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>

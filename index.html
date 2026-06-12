@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NIK NAK Chocolate | Grand Terrace Collection</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav>
+        <div class="brand-lockup">
+            <span class="brand-mark">NIK NAK</span>
+            <span class="brand-submark">Chocolate</span>
+        </div>
+        <div class="nav-links">
+            <a href="index.html" class="active">[ Home ]</a>
+            <a href="references.html">[ Collection Index ]</a>
+            <a href="#signature-board">[ Featured Pieces ]</a>
+        </div>
+        <div class="status-bar">House Status: <span id="status-text" class="status-text">Seasonal release</span></div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <p class="hero-kicker">Small-batch chocolate from Grand Terrace</p>
+            <h1>NIK NAK Chocolate</h1>
+            <h2>Bean-to-bar craft, elegant gifting, and a warm house style.</h2>
+            <p class="hero-copy">
+                Built around the original Grand Terrace references, the NIK NAK collection pairs polished presentation with rich, seasonal flavour.
+            </p>
+            <div class="hero-actions">
+                <button class="btn" onclick="window.location.href='references.html'">Browse the Collection</button>
+                <button class="btn btn-ghost" onclick="document.getElementById('signature-board').scrollIntoView({behavior:'smooth', block:'start'})">View Featured Pieces</button>
+                <button class="btn btn-soft" onclick="openModal('111')">Meet the Flagship</button>
+            </div>
+            <p class="hero-pill">Hand-finished boxes, curated tasting notes, and small runs with a distinctive Terrace identity.</p>
+        </div>
+    </header>
+
+    <main class="board-container">
+        <div class="board-header">
+            <div>
+                <h3>House Signature Board</h3>
+                <p id="system-msg">Loading seasonal notes...</p>
+            </div>
+            <p class="board-caption">A quick look at the references that shape the NIK NAK Chocolate house style.</p>
+        </div>
+
+        <section id="signature-board" class="signature-board" aria-label="Featured collection highlights">
+            <div class="card central-node" onclick="openModal('111')">
+                <div class="pin red-pin"></div>
+                <p class="card-label">Flagship</p>
+                <h2>[111]</h2>
+                <p class="card-title">111 Grand Terrace</p>
+                <span class="tag">Origin salon</span>
+            </div>
+
+            <div class="card sticky-note note-1" onclick="openModal('SP')">
+                <div class="pin"></div>
+                <p class="card-label">Creative Lead</p>
+                <h3>[SP]</h3>
+                <p>Sheahan Perera</p>
+            </div>
+
+            <div class="card sticky-note note-2" onclick="openModal('STD')">
+                <div class="pin"></div>
+                <p class="card-label">Signature Bar</p>
+                <h3>[STD]</h3>
+                <p>Son of Terrance Dougherty</p>
+            </div>
+
+            <div class="card photo-card card-3" onclick="openModal('6')">
+                <div class="pin"></div>
+                <p class="card-label">Kitchen</p>
+                <h3>[6]</h3>
+                <p>6 Stockade Cr</p>
+            </div>
+
+            <div class="card sticky-note note-4" onclick="openModal('Tusitala')">
+                <div class="pin"></div>
+                <p class="card-label">Storytelling</p>
+                <h3>[Tusitala]</h3>
+                <p>Tusitala</p>
+            </div>
+        </section>
+
+        <div class="action-buttons">
+            <button class="btn" onclick="window.location.href='references.html'">Open Collection Index</button>
+            <button class="btn btn-ghost" onclick="openModal('24')">Preview Tasting Room</button>
+            <button class="btn btn-soft" onclick="triggerRandomAlert()">Refresh House Note</button>
+        </div>
+    </main>
+
+    <footer>
+        <p>NIK NAK Chocolate at 111 Grand Terrace - small batches, clean finishes, and considered presentation.</p>
+        <p>House tasting meter: <span class="meter">Dark 70% / Milk 30%</span></p>
+    </footer>
+
+    <div id="lore-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <div class="modal-header">
+                <h2 id="modal-title">TITLE</h2>
+                <span id="modal-code" class="code-badge">CODE</span>
+            </div>
+            <div class="modal-body">
+                <p><strong>Collection:</strong> <span id="modal-cat"></span></p>
+                <p><strong>House note:</strong> <span id="modal-threat" class="threat-level"></span></p>
+                <div class="modal-desc" id="modal-desc"></div>
+                <div class="modal-related" id="modal-related">
+                    <h3>Related references</h3>
+                    <div id="modal-related-list"></div>
+                </div>
+            </div>
+            <div class="stamp">HAND-FINISHED</div>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>
